@@ -1,0 +1,38 @@
+
+MPDS Project  /  Personal Finance   (CNY)
+Sample: demo / demo2026   |   Explore 2026-12
+
+1 Login   2 Register   0 Exit
+Choose: Username: Password: Signed in. Recurring entries posted: 0
+Budget warning: Housing >= 80% (2200.00 / 2500.00)
+Budget warning: Food >= 80% (738.00 / 900.00)
+
+demo  /  1 Add   2 Edit   3 Delete   4 Find & export
+5 Set budget   6 Report   7 Recurring   8 Sign out   9 Remove budget
+10 Restore deleted   11 Copy previous budgets   0 Exit
+Choose: Month YYYY-MM [2026-12]: Income 8760.00 | Expenses 3961.50 | Net 4798.50 | Savings 54.8%
+Expense breakdown (# relative to largest category)
+[########################] Housing 2200.00 / 2500.00 watch
+[########                ] Food 738.00 / 900.00 watch
+[####                    ] Shopping 420.00 / 700.00 safe
+[##                      ] Learning 239.00 / 500.00 safe
+[##                      ] Transit 200.50 / 400.00 safe
+[#                       ] Leisure 164.00 / 400.00 safe
+Top five expenses
+2026-12-02  2200.00  Housing  Apartment rent
+2026-12-05  420.00  Shopping  Running shoes
+2026-12-03  385.40  Food  Weekly groceries
+2026-12-07  262.60  Food  Dinner with friends
+2026-12-06  239.00  Learning  Design workshop
+Recent months (income / expenses)
+2026-07  7350.00 / 5451.00
+2026-08  7780.00 / 5805.00
+2026-09  7310.00 / 4749.00
+2026-10  8200.00 / 5514.00
+2026-11  8100.00 / 5523.00
+2026-12  8760.00 / 3961.50
+
+demo  /  1 Add   2 Edit   3 Delete   4 Find & export
+5 Set budget   6 Report   7 Recurring   8 Sign out   9 Remove budget
+10 Restore deleted   11 Copy previous budgets   0 Exit
+Choose:
