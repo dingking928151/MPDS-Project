@@ -1,8 +1,8 @@
 CXX = g++
 CXXFLAGS = -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -pipe -Iinclude
-LDLIBS = -static -lbcrypt
+LDLIBS = -static -lbcrypt -lws2_32 -lshell32
 CORE = src/model.o src/store.o src/ledger.o
-APP = $(CORE) src/console.o src/main.o
+APP = $(CORE) src/console.o src/main.o src/api.o src/web.o
 HEADERS = $(wildcard include/*.hpp)
 
 .PHONY: all test
