@@ -259,3 +259,37 @@ body:has(dialog[open]){overflow:hidden}
  .work{zoom:.8}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.modes{background:#f1f4ee;border-radius:9px;display:flex;padding:3px}
+.modes button{font-size:12px;color:#63766a;padding:5px 10px;border-radius:7px}
+.modes .active{background:white;color:#154e3d;box-shadow:0 1px 4px #102d2814}
+.chartkey{display:flex;gap:18px;font-size:12px;color:#596f63;margin-bottom:15px}
+.chartkey span{display:flex;align-items:center;gap:7px}
+.chartkey span:before{content:"";width:10px;height:10px;background:#28735e;border-radius:3px}
+.chartkey span+span:before{background:#e7a267}
+.flow{position:relative;display:flex;align-items:stretch;margin:16px 0 28px 34px;height:156px;background:repeating-linear-gradient(to top,#e7ece6 0 1px,transparent 1px 25%);border-top:1px solid #e7ece6}
+.flow button{position:relative;flex:1;align-items:flex-end;gap:6%;border-radius:5px}
+.flow button:hover,.flow button:focus-visible{background:#eaf0e58a}
+.flow i{width:28%;max-width:25px;border-radius:5px 5px 0 0;background:#28735e}
+.flow i+i{background:#e7a267}
+.flow button small{position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%)}
+.scale{position:absolute;right:calc(100% + 8px);top:-9px;bottom:-9px;display:flex;flex-direction:column;align-items:end;justify-content:space-between}
+.scale small{font-size:11px}
+.results,.budget-summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;margin:18px 2px;font-size:13px}
+.dirty,.over{color:#a44815}
+.budget-summary{padding:22px 24px;background:#e6eee1;border-radius:18px;gap:20px}
+.budget-summary b{display:block;font-size:22px;overflow-wrap:anywhere}
+.budget-summary button{background:white}
+#preview:not(:empty){padding:10px 12px;border-radius:10px;background:var(--soft);margin-bottom:12px;font-size:13px;overflow-wrap:anywhere}
+#preview.over:not(:empty){background:#fff1de}
+#filter{grid-template-columns:1.1fr 1.1fr 1.1fr 1fr 1fr .9fr auto auto;gap:9px}
+@media(max-width:1380px){#filter{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){
+ #filter{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #filter .search{grid-column:1/-1}
+ .budget-summary{display:grid;grid-template-columns:1fr 1fr;padding:17px;gap:12px}
+ .budget-summary b{font-size:17px}
+ .budget-summary button{white-space:normal;padding:6px;font-size:12px}
+ .modes button{padding:5px 8px;font-size:11px}
+ .flow{height:140px}
+ .panelhead{gap:6px;flex-wrap:wrap}
+}

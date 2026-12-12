@@ -60,5 +60,20 @@ start(async({page,act,click,set,idle,url,temp,shot})=>{
     }
     eq('All five views fit '+w,true,true);await act('logout');
   }
-  await idle();
+  await page.setViewportSize({width:1440,height:950});
+  await act('demo');
+  eq('Six-month trend',await page.locator('.flow button').count(),6);
+  await act('daily');eq('Daily view',await page.locator('.timeline>div').count(),31);
+  await act('monthly');await act('entries');
+  await set('keyword','CAFE');
+  eq('Stale export disabled',await page.locator('[data-action=export]').isDisabled(),true);
+  await filter();eq('Keyword result',await txt('.rowtext b'),'Campus cafe');
+  await act('trash');await act('restore');await act('overview');
+  eq('Restore reconciles',await txt('.balance strong'),'¥4,797.25');
+  await act('budgets');await act('next');await act('copy');
+  eq('Copied limits',await page.locator('.limits .progress').count(),6);
+  await act('copy');eq('Repeat copy',await txt('#toast'),'Budgets copied: 0');
+  await act('prev');await act('add');await set('category','Food');await set('amount','200');
+  eq('Before-save warning',(await txt('#preview')).includes('over budget'),true);
+  await act('close');await idle();
 }).catch(e=>{console.error(e);process.exitCode=1});

@@ -56,6 +56,23 @@ as external test tools. They are not linked into or required to run MPDS.
 With Playwright available to Node, run `node tests/ui.cjs` from the project
 root. Each run uses new synthetic data under test-scratch/.
 
+## Iteration 0.3
+
+- The original daily chart made small purchases hard to compare with rent.
+  Switch between daily totals and a six-month cash flow chart. Select a
+  month directly on the chart.
+- Before saving a purchase in the selected month, the form previews its
+  effect on the category limit, accounting for the old amount on edits.
+- Search checks the note and category. ASCII letters match regardless of
+  case. Apply edited filters before exporting. The export uses the full
+  result set, including other pages.
+- "Copy last month" fills gaps without overwriting limits you already set.
+- Deleted entries remain in the local CSV and disappear from totals and
+  exports. Open Transactions → Recently deleted to restore a record.
+  Console options 10 and 11 restore rows and copy budgets.
+
+The C++ suite now covers 64 cases. The browser suite includes 37 checks.
+
 ## Release goals
 
 - **0.1** — A complete C++17 console workflow and reproducible boundary tests.

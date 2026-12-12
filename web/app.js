@@ -120,9 +120,26 @@ function timeline(){
   return `<div class="timeline">${values.map((v,i)=>`<div title="Day ${i+1} · ${amount(v)}" class="${v?'':'zero'}">
     <i style="height:${v?Math.max(3,v/max*100):1}%"></i><small>${i%5===0||i===values.length-1?i+1:''}</small></div>`).join('')}</div>`;
 }
+let dailyMode=false;
+function cashFlow(){
+  const h=data.history;
+  const high=Math.max(1,...h.flatMap(t=>[t.income,t.expense]));
+  const step=10**Math.floor(Math.log10(high));
+  const max=Math.ceil(high/step*2)*step/2;
+  const bars=h.map(t=>{
+    const label=new Date(t.month+'-01T12:00').toLocaleDateString('en-US',{month:'short'});
+    const details=`${displayMonth(t.month)} · Income ${amount(t.income)} · Expenses ${amount(t.expense)}`;
+    return `<button data-action="history" data-month="${t.month}" aria-label="${details}" title="${details}">
+      <i style="height:${t.income/max*100}%"></i><i style="height:${t.expense/max*100}%"></i><small>${label}</small></button>`;
+  }).join('');
+  const tick=n=>n>=100000000?(n/100000000).toFixed(1)+'m':n>=100000?(n/100000).toFixed(1)+'k':Math.round(n/100);
+  return `<div class="chartkey"><span>Income</span><span>Expenses</span></div>
+    <div class="flow"><div class="scale"><small>${tick(max)}</small><small>${tick(max/2)}</small><small>0</small></div>${bars}</div>`;
+}
 function overview(){
+  const switcher=`<div class="modes">${btn('monthly','6 months','',dailyMode?'':'active')}${btn('daily','Daily','',dailyMode?'active':'')}</div>`;
   return summary()+`<div class="grid">`+
-    panel('Daily expenses',timeline(),`<span class="sub">Peak ${amount(Math.max(...data.daily))}</span>`)+
+    panel(dailyMode?'Daily expenses':'Cash flow',dailyMode?timeline():cashFlow(),switcher)+
     panel('Spending mix',split())+
     panel('Recent activity',activity(data.recent,true),btn('entries','View all','arrow','link'))+
     panel('Budget watch',progress(data.groups,true),btn('budgets','Manage','arrow','link'))+`</div>`;
@@ -132,7 +149,7 @@ function opts(list,selected) {
 }
 function entries(){
   const f=filters;
-  const form=`<form id="filter"><label>From<input type="date" name="from" value="${esc(f.from)}"></label>
+  const form=`<form id="filter"><label class="search">Search<input name="keyword" placeholder="Note or category" value="${esc(f.keyword)}" maxlength="240"></label><label>From<input type="date" name="from" value="${esc(f.from)}"></label>
     <label>To<input type="date" name="to" value="${esc(f.to)}"></label>
     <label>Category<select name="category">${opts([['','All categories'],...[...new Set([...data.categories,f.category].filter(Boolean))].map(c=>[c,c])],f.category)}</select></label>
     <label>Type<select name="type">${opts([['','All types'],['income','Income'],['expense','Expense']],f.type)}</select></label>
@@ -140,11 +157,16 @@ function entries(){
     <button class="primary">Apply</button>${btn('clear','Reset','','link')}</form>`;
   const footer=`<footer><small>${rows.length?offset+1:0}–${Math.min(offset+10,rows.length)} of ${rows.length}</small>
     <div>${ib('back','Previous results','prev',offset?'':'disabled')}${ib('forward','Next results','next',offset+10<rows.length?'':'disabled')}</div></footer>`;
-  return form+panel(`${rows.length} transactions`,activity(rows.slice(offset,offset+10))+footer,btn('export','Export CSV','export','soft'));
+  const total=rows.reduce((s,e)=>s+(e.type==='income'?e.amount:-e.amount),0);
+  const info=`<div class="results"><span>Filtered net &nbsp;<b>${total<0?'−':''}${amount(Math.abs(total))}</b></span><span hidden class="dirty">Apply changes to refresh the export.</span>${btn('trash','Recently deleted','trash','link')}</div>`;
+  return form+info+panel(`${rows.length} transactions`,activity(rows.slice(offset,offset+10))+footer,btn('export','Export CSV','export','soft'));
 }
 function budgets(){
   const missing=data.groups.filter(g=>!g.cap);
-  return panel('Monthly limits',`<div class="limits">${progress(data.groups)}</div>`,btn('budget','Set budget','plus','soft'))+
+  const limits=data.groups.filter(g=>g.cap);
+  const limit=limits.reduce((s,g)=>s+g.cap,0),spent=limits.reduce((s,g)=>s+g.spent,0);
+  const title=`<div class="budget-summary"><div><small>Total limits</small><b>${amount(limit)}</b></div><div><small>Budgeted spending</small><b>${amount(spent)}</b></div><div><small>Unbudgeted</small><b>${amount(data.expense-spent)}</b></div>${btn('copy','Copy last month','calendar','soft')}</div>`;
+  return title+panel('Monthly limits',`<div class="limits">${progress(data.groups)}</div>`,btn('budget','Set budget','plus','soft'))+
     (missing.length?panel('Without a budget',missing.map(g=>`<button class="rule" data-action="budget" data-cat="${esc(g.category)}"><b>${esc(g.category)}</b>${amount(g.spent)}${icon('plus')}</button>`).join('')):'');
 }
 function schedule(){
@@ -192,9 +214,9 @@ function openForm(op,e={}) {
     ${budget?'':rule?`<label>Day of month<input type="number" name="day" min="1" max="31" value="1" required></label>`:
     `<label>Date<input type="date" name="date" value="${e.date||today}" min="1900-01-01" max="9999-12-31" required></label>`}</div>
     ${budget?'':`<label>Note<input name="note" maxlength="240" placeholder="Optional" value="${esc(e.note)}"></label>`}
-    <div class="error" role="alert"></div><footer>${edit||e.cap?btn('confirmDelete','Delete','trash','danger'):'<span></span>'}
+    <div id="preview" aria-live="polite"></div><div class="error" role="alert"></div><footer>${edit||e.cap?btn('confirmDelete','Delete','trash','danger'):'<span></span>'}
     <div>${btn('close','Cancel','','soft')}<button class="primary">Save</button></div></footer></form>`;
-  modal.showModal();
+  modal.showModal();preview();
 }
 function feedback(result,msg){
   if(result.alerts.length)toast('Budget warning · '+result.alerts.join(' · '),true);
@@ -220,6 +242,15 @@ async function act(button) {
     if(d.getFullYear()>9999||d.getFullYear()<1900)throw Error('Month outside the supported range.');
     const m=iso(d).slice(0,7);return loadPage(page,m,monthFilter(m));
   }
+  if(op==='history')return loadPage(page,button.dataset.month,monthFilter(button.dataset.month));
+  if(op==='monthly'||op==='daily'){dailyMode=op==='daily';render();return;}
+  if(op==='trash')return showTrash();
+  if(op==='restore'||op==='copy'){
+    const r=await api(op,{id:button.dataset.id||'',month});
+    modal.close();await loadPage(page,month,filters,offset);
+    if(op==='copy')toast(r.message);else feedback(r);
+    return;
+  }
   if(op==='add'||op==='rule')return openForm(op);
   if(op==='edit')return openForm(op,[...rows,...data.recent,...data.top].find(e=>e.id===+button.dataset.id));
   if(op==='budget')return openForm(op,data.groups.find(g=>g.category===cat));
@@ -228,7 +259,7 @@ async function act(button) {
     const budget=form.dataset.op==='budget';
     form.dataset.op=budget?'removeBudget':'delete';
     form.innerHTML=`<h2 id="modal-title">${budget?'Remove this budget?':'Delete this transaction?'}</h2>
-      <p>${budget?'Recorded spending will be kept.':'This cannot be undone.'}</p>
+      <p>${budget?'Recorded spending will be kept.':'You can restore this entry from Recently deleted.'}</p>
       ${Object.entries(fields).map(([k,v])=>`<input type="hidden" name="${k}" value="${esc(v)}">`).join('')}
       <footer>${btn('close','Cancel','','soft')}<button class="danger solid">Confirm deletion</button></footer>`;return;
   }
@@ -271,6 +302,35 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
 document.addEventListener('change',e=>{
   if(e.target.type==='month' && e.target.validity.valid && e.target.value){
     const m=e.target.value;run(()=>loadPage(page,m,monthFilter(m)));
+  }
+});
+async function showTrash(){
+  const removed=(await api('trash')).rows;
+  modal.innerHTML=`<div class="panelhead"><h2 id="modal-title">Recently deleted</h2>${ib('close','Close','close')}</div>
+  <p class="hint">Deleted entries are excluded from reports until restored.</p>
+  ${removed.length?removed.map(e=>`<div class="rule"><span class="rowtext"><b>${esc(e.note||e.category)}</b><small>${displayDate(e.date)} · ${amount(e.amount)}</small></span>${btn('restore','Restore','','soft',`data-id="${e.id}"`)}</div>`).join(''):empty('Trash is empty.')}`;
+  modal.showModal();
+}
+function preview(){
+  const form=$('#editor');
+  if(!form||!['add','edit'].includes(form.dataset.op))return;
+  const v=Object.fromEntries(new FormData(form)),out=$('#preview');
+  out.textContent='';
+  if(v.type!=='expense'||!v.date.startsWith(month))return;
+  const group=data.groups.find(g=>g.category===v.category.trim()&&g.cap);
+  if(!group||!/^\d{1,8}(\.\d{1,2})?$/.test(v.amount))return;
+  const old=[...rows,...data.recent,...data.top].find(e=>e.id===+v.id&&e.type==='expense'&&e.category===group.category&&e.date.startsWith(month));
+  const left=group.cap-group.spent+(old?.amount||0)-Math.round(Number(v.amount)*100);
+  out.className=left<0?'over':'';
+  out.textContent=left<0?`After saving · ${amount(-left)} over budget`:`After saving · ${amount(left)} left in ${group.category}`;
+}
+document.addEventListener('input',e=>{
+  if(e.target.closest('#editor'))preview();
+  if(e.target.closest('#filter')){
+    const values=Object.fromEntries(new FormData($('#filter')));
+    const changed=Object.entries(values).some(([k,v])=>v!==(filters[k]||''));
+    $('[data-action=export]').disabled=changed;
+    $('.dirty').hidden=!changed;
   }
 });
 if(token)run(()=>loadPage());else auth();
