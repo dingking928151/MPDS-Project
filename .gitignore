@@ -4,8 +4,12 @@
 /out/
 /test-scratch/
 *.o
+*.s
+*.ii
 *.exe
-*.obj
+*.o
+*.s
+*.iibj
 *.dll
 *.tmp
 .env*

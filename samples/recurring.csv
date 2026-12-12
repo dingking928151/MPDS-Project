@@ -1,0 +1,3 @@
+id,owner,day,type,category,amount,note,active
+1,demo,1,income,Salary,7800.00,Design studio,1
+2,demo,2,expense,Housing,2200.00,Apartment rent,1

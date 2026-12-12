@@ -1,0 +1,73 @@
+id,owner,date,type,category,amount,note,occurrence,deleted
+1,demo,2026-07-01,income,Salary,6900.00,Design studio,1:2026-07,0
+2,demo,2026-07-02,expense,Housing,2200.00,Apartment rent,2:2026-07,0
+3,demo,2026-07-03,expense,Food,485.00,Weekly groceries,,0
+4,demo,2026-07-04,expense,Transit,320.00,Metro pass,,0
+5,demo,2026-07-05,expense,Shopping,650.00,Running shoes,,0
+6,demo,2026-07-06,expense,Learning,459.00,Design workshop,,0
+7,demo,2026-07-07,expense,Food,576.00,Dinner with friends,,0
+8,demo,2026-07-08,expense,Leisure,236.00,Cinema tickets,,0
+9,demo,2026-07-09,income,Freelance,450.00,Illustration project,,0
+10,demo,2026-07-10,expense,Food,320.00,Campus cafe,,0
+11,demo,2026-07-11,expense,Transit,95.00,Taxi home,,0
+12,demo,2026-07-12,expense,Leisure,110.00,Museum visit,,0
+13,demo,2026-08-01,income,Salary,7100.00,Design studio,1:2026-08,0
+14,demo,2026-08-02,expense,Housing,2200.00,Apartment rent,2:2026-08,0
+15,demo,2026-08-03,expense,Food,627.00,Weekly groceries,,0
+16,demo,2026-08-04,expense,Transit,275.00,Metro pass,,0
+17,demo,2026-08-05,expense,Shopping,975.00,Running shoes,,0
+18,demo,2026-08-06,expense,Learning,265.00,Design workshop,,0
+19,demo,2026-08-07,expense,Food,670.00,Dinner with friends,,0
+20,demo,2026-08-08,expense,Leisure,380.00,Cinema tickets,,0
+21,demo,2026-08-09,income,Freelance,680.00,Illustration project,,0
+22,demo,2026-08-10,expense,Food,240.00,Campus cafe,,0
+23,demo,2026-08-11,expense,Transit,38.00,Taxi home,,0
+24,demo,2026-08-12,expense,Leisure,135.00,Museum visit,,0
+25,demo,2026-09-01,income,Salary,6950.00,Design studio,1:2026-09,0
+26,demo,2026-09-02,expense,Housing,2200.00,Apartment rent,2:2026-09,0
+27,demo,2026-09-03,expense,Food,489.00,Weekly groceries,,0
+28,demo,2026-09-04,expense,Transit,355.00,Metro pass,,0
+29,demo,2026-09-05,expense,Shopping,125.00,Running shoes,,0
+30,demo,2026-09-06,expense,Learning,275.00,Design workshop,,0
+31,demo,2026-09-07,expense,Food,502.00,Dinner with friends,,0
+32,demo,2026-09-08,expense,Leisure,275.00,Cinema tickets,,0
+33,demo,2026-09-09,income,Freelance,360.00,Illustration project,,0
+34,demo,2026-09-10,expense,Food,376.00,Campus cafe,,0
+35,demo,2026-09-11,expense,Transit,67.00,Taxi home,,0
+36,demo,2026-09-12,expense,Leisure,85.00,Museum visit,,0
+37,demo,2026-10-01,income,Salary,7400.00,Design studio,1:2026-10,0
+38,demo,2026-10-02,expense,Housing,2200.00,Apartment rent,2:2026-10,0
+39,demo,2026-10-03,expense,Food,665.00,Weekly groceries,,0
+40,demo,2026-10-04,expense,Transit,280.00,Metro pass,,0
+41,demo,2026-10-05,expense,Shopping,486.00,Running shoes,,0
+42,demo,2026-10-06,expense,Learning,585.00,Design workshop,,0
+43,demo,2026-10-07,expense,Food,550.00,Dinner with friends,,0
+44,demo,2026-10-08,expense,Leisure,320.00,Cinema tickets,,0
+45,demo,2026-10-09,income,Freelance,800.00,Illustration project,,0
+46,demo,2026-10-10,expense,Food,155.00,Campus cafe,,0
+47,demo,2026-10-11,expense,Transit,88.00,Taxi home,,0
+48,demo,2026-10-12,expense,Leisure,185.00,Museum visit,,0
+49,demo,2026-11-01,income,Salary,7600.00,Design studio,1:2026-11,0
+50,demo,2026-11-02,expense,Housing,2200.00,Apartment rent,2:2026-11,0
+51,demo,2026-11-03,expense,Food,512.00,Weekly groceries,,0
+52,demo,2026-11-04,expense,Transit,225.00,Metro pass,,0
+53,demo,2026-11-05,expense,Shopping,825.00,Running shoes,,0
+54,demo,2026-11-06,expense,Learning,462.00,Design workshop,,0
+55,demo,2026-11-07,expense,Food,518.00,Dinner with friends,,0
+56,demo,2026-11-08,expense,Leisure,282.00,Cinema tickets,,0
+57,demo,2026-11-09,income,Freelance,500.00,Illustration project,,0
+58,demo,2026-11-10,expense,Food,275.00,Campus cafe,,0
+59,demo,2026-11-11,expense,Transit,76.00,Taxi home,,0
+60,demo,2026-11-12,expense,Leisure,148.00,Museum visit,,0
+61,demo,2026-12-01,income,Salary,7800.00,Design studio,1:2026-12,0
+62,demo,2026-12-02,expense,Housing,2200.00,Apartment rent,2:2026-12,0
+63,demo,2026-12-03,expense,Food,385.40,Weekly groceries,,0
+64,demo,2026-12-04,expense,Transit,168.00,Metro pass,,0
+65,demo,2026-12-05,expense,Shopping,420.00,Running shoes,,0
+66,demo,2026-12-06,expense,Learning,239.00,Design workshop,,0
+67,demo,2026-12-07,expense,Food,262.60,Dinner with friends,,0
+68,demo,2026-12-08,expense,Leisure,96.00,Cinema tickets,,0
+69,demo,2026-12-09,income,Freelance,960.00,Illustration project,,0
+70,demo,2026-12-10,expense,Food,90.00,Campus cafe,,0
+71,demo,2026-12-11,expense,Transit,32.50,Taxi home,,0
+72,demo,2026-12-12,expense,Leisure,68.00,Museum visit,,0
