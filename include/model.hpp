@@ -29,8 +29,10 @@ struct Rule {
     bool active;
 };
 struct Filter {
-    string from, to, category, type, sort = "date-desc";
+    string from, to, category, type, sort = "date-desc", keyword = "";
 };
+struct MonthTotal { string month; Money income = 0, expense = 0; };
+string previousMonth(const string& month);
 struct Group { string category; Money spent = 0, cap = 0; };
 struct Report {
     Money income = 0, expense = 0;

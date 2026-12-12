@@ -22,6 +22,10 @@ public:
 
     Notice put(int id, string date, string type, string category, Money amount, string note);
     void erase(int id);
+    Notice restore(int id);
+    vector<Entry> trash() const;
+    Notice copyBudgets(const string& month);
+    vector<MonthTotal> history(const string& month) const;
     Notice budget(string month, string category, Money cap);
     void removeBudget(const string& month, const string& category);
     void addRule(int day, string type, string category, Money amount, string note);

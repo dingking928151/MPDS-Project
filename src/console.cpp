@@ -45,6 +45,7 @@ void search(Ledger& ledger) {
     f.category = ask("Exact category");
     f.type = ask("income / expense");
     f.sort = ask("date-asc / date-desc / amount-asc / amount-desc", "date-desc");
+    f.keyword = ask("Search note or category");
     auto rows = ledger.query(f);
     for (const auto& e : rows) row(e);
     std::cout << rows.size() << " matching entries\n";
@@ -113,16 +114,30 @@ void console(Ledger& ledger) {
                 continue;
             }
             std::cout << "\n" << ledger.owner() << "  /  1 Add   2 Edit   3 Delete   4 Find & export\n"
-                      << "5 Set budget   6 Report   7 Recurring   8 Sign out   9 Remove budget   0 Exit\n";
-            int action = number(ask("Choose"), 0, 9);
+                      << "5 Set budget   6 Report   7 Recurring   8 Sign out   9 Remove budget\n10 Restore deleted   11 Copy previous budgets   0 Exit\n";
+            int action = number(ask("Choose"), 0, 11);
             if (!action) return;
             if (action <= 3) edit(ledger, action);
             else if (action == 4) search(ledger);
             else if (action == 7) schedule(ledger);
             else if (action == 8) ledger.logout();
+            else if (action == 10) {
+                auto deleted = ledger.trash();
+                if (deleted.empty()) std::cout << "Trash is empty.\n";
+                else {
+                    for (const auto& e : deleted) row(e);
+                    int id = number(ask("Restore ID (0 cancels)"), 0, 999999999);
+                    if (id) show(ledger.restore(id));
+                }
+            }
             else {
                 string month = ask("Month YYYY-MM", today().substr(0, 7));
-                if (action == 6) std::cout << chart(ledger.report(month));
+                if (action == 11) show(ledger.copyBudgets(month));
+                else if (action == 6) {
+                    std::cout << chart(ledger.report(month)) << "Recent months (income / expenses)\n";
+                    for (const auto& t : ledger.history(month))
+                        std::cout << t.month << "  " << decimal(t.income) << " / " << decimal(t.expense) << '\n';
+                }
                 else {
                     string category = ask("Category");
                     if (action == 5) show(ledger.budget(month, category, money(ask("Limit"))));

@@ -56,6 +56,11 @@ string feedback(const Notice& n, const string& token = "") {
            ",\"token\":" + quote(token) + "}";
 }
 
+string total(const MonthTotal& t) {
+    return "{\"month\":" + quote(t.month) + ",\"income\":" + to_string(t.income)
+           + ",\"expense\":" + to_string(t.expense) + "}";
+}
+
 string view(const Ledger& ledger, const string& month) {
     auto r = ledger.report(month);
     auto rows = ledger.query({month + "-01", month + "-" + to_string(daysIn(month)), "", ""});
@@ -72,6 +77,7 @@ string view(const Ledger& ledger, const string& month) {
            ",\"top\":" + array(r.top, entry) + ",\"recent\":" + array(rows, entry) +
            ",\"categories\":" + array(categories, quote) + ",\"rules\":" + array(ledger.recurring(), rule) +
            ",\"daily\":" + array(daily, [](Money m) { return to_string(m); }) +
+           ",\"history\":" + array(ledger.history(month), total) +
            ",\"ascii\":" + quote(chart(r)) + "}";
 }
 } // namespace
@@ -103,12 +109,15 @@ Response Api::call(const Params& p, const string& token) {
     if (op == "logout") sessions.erase(session);
     else if (op == "view") return {view(ledger, month)};
     else if (op == "query" || op == "export") {
-        auto rows = ledger.query({get(p,"from"), get(p,"to"), category, type, get(p,"sort")});
+        auto rows = ledger.query({get(p,"from"), get(p,"to"), category, type, get(p,"sort"), trim(get(p,"keyword"))});
         if (op == "export") return {exportCsv(rows), "text/csv; charset=utf-8"};
         return {"{\"rows\":" + array(rows, entry) + "}"};
     } else if (op == "add" || op == "edit") {
         return {feedback(ledger.put(op == "add" ? 0 : id(), get(p,"date"), type, category, amount(), note))};
     } else if (op == "delete") ledger.erase(id());
+    else if (op == "restore") return {feedback(ledger.restore(id()))};
+    else if (op == "trash") return {"{\"rows\":" + array(ledger.trash(), entry) + "}"};
+    else if (op == "copy") return {feedback(ledger.copyBudgets(month))};
     else if (op == "budget") return {feedback(ledger.budget(month, category, amount()))};
     else if (op == "removeBudget") ledger.removeBudget(month, category);
     else if (op == "rule") ledger.addRule(number(get(p,"day"), 1, 31), type, category, amount(), note);

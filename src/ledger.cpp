@@ -119,13 +119,67 @@ void Ledger::erase(int id) {
     auto next = db.entries;
     for (auto it = next.begin(); it != next.end(); ++it) {
         if (it->id == id && it->owner == user && !it->deleted) {
-            if (it->occurrence.empty()) next.erase(it);
-            else it->deleted = true;
+            // Retain the ID so a stale tab cannot edit a different row after a deletion.
+            it->deleted = true;
             commit(db.entries, next);
             return;
         }
     }
     throw Error("Entry not found.");
+}
+
+vector<Entry> Ledger::trash() const {
+    requireLogin();
+    vector<Entry> result;
+    for (const auto& e : db.entries)
+        if (e.owner == user && e.deleted) result.push_back(e);
+    return result;
+}
+
+Notice Ledger::restore(int id) {
+    requireLogin();
+    auto next = db.entries;
+    for (auto& e : next) {
+        if (e.id != id || e.owner != user || !e.deleted) continue;
+        e.deleted = false;
+        string month = e.date.substr(0, 7), category = e.category;
+        commit(db.entries, next);
+        return notice("Transaction restored.", month, category);
+    }
+    throw Error("Deleted entry not found.");
+}
+
+Notice Ledger::copyBudgets(const string& month) {
+    requireLogin();
+    auto previous = previousMonth(month);
+    auto next = db.budgets;
+    std::set<string> existing;
+    for (const auto& b : db.budgets)
+        if (b.owner == user && b.month == month) existing.insert(b.category);
+    for (const auto& b : db.budgets)
+        if (b.owner == user && b.month == previous && !existing.count(b.category))
+            next.push_back({user, month, b.category, b.cap});
+    auto count = next.size() - db.budgets.size();
+    if (count) commit(db.budgets, next);
+    return notice("Budgets copied: " + std::to_string(count), month);
+}
+
+vector<MonthTotal> Ledger::history(const string& month) const {
+    requireLogin();
+    checkMonth(month);
+    std::map<string,MonthTotal> totals;
+    for (string m = month; !m.empty() && totals.size() < 6; m = previousMonth(m))
+        totals[m].month = m;
+    for (const auto& e : db.entries) {
+        if (e.owner != user || e.deleted) continue;
+        auto it = totals.find(e.date.substr(0, 7));
+        if (it == totals.end()) continue;
+        if (e.type == "income") it->second.income += e.amount;
+        else it->second.expense += e.amount;
+    }
+    vector<MonthTotal> result;
+    for (const auto& pair : totals) result.push_back(pair.second);
+    return result;
 }
 
 Notice Ledger::budget(string month, string category, Money cap) {
@@ -195,6 +249,11 @@ vector<Entry> Ledger::query(const Filter& f) const {
     if (!f.from.empty() && !f.to.empty() && f.from > f.to) throw Error("End date precedes start date.");
     if (!f.type.empty()) checkType(f.type);
     field(f.category, 48, true);
+    auto fold = [](string s) {
+        for (char& c : s) if ('A' <= c && c <= 'Z') c = char(c - 'A' + 'a');
+        return s;
+    };
+    auto keyword = fold(field(f.keyword, 240, true));
     if (f.sort != "date-asc" && f.sort != "date-desc" && f.sort != "amount-asc" && f.sort != "amount-desc")
         throw Error("Invalid sort order.");
     vector<Entry> rows;
@@ -203,6 +262,8 @@ vector<Entry> Ledger::query(const Filter& f) const {
         if ((!f.from.empty() && e.date < f.from) || (!f.to.empty() && e.date > f.to)) continue;
         if (!f.category.empty() && e.category != f.category) continue;
         if (!f.type.empty() && e.type != f.type) continue;
+        if (!keyword.empty() && fold(e.note).find(keyword) == string::npos &&
+            fold(e.category).find(keyword) == string::npos) continue;
         rows.push_back(e);
     }
     bool ascending = f.sort == "date-asc" || f.sort == "amount-asc";

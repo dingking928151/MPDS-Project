@@ -71,6 +71,14 @@ int daysIn(const string& month) {
     return lengths[m - 1] + (m == 2 && y % 4 == 0 && (y % 100 != 0 || y % 400 == 0));
 }
 
+string previousMonth(const string& month) {
+    checkMonth(month);
+    if (month == "1900-01") return "";
+    int year = std::stoi(month.substr(0, 4)), m = std::stoi(month.substr(5));
+    if (--m == 0) { --year; m = 12; }
+    return std::to_string(year) + "-" + std::to_string(100 + m).substr(1);
+}
+
 void checkDate(const string& s) {
     if (s.size() != 10 || s[7] != '-') throw Error("Use YYYY-MM-DD.");
     number(s.substr(8), 1, daysIn(s.substr(0, 7)));

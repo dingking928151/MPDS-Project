@@ -50,4 +50,16 @@ T48,Reload with escaped quotes,"Cafe, ""A""","Cafe, ""A""",PASS
 T49,Reopen February total,100.00,100.00,PASS
 T50,Seeded December income,8760.00,8760.00,PASS
 T51,Seeded December spending,3961.50,3961.50,PASS
-T52,Malformed data at startup,rejected,rejected,PASS
+T52,January rollover,2026-12,2026-12,PASS
+T53,Lower bound,1,1,PASS
+T54,History months,6,6,PASS
+T55,History and report agree,3961.50,3961.50,PASS
+T56,Combined case-insensitive keyword,1,1,PASS
+T57,Copy only missing categories,Budgets copied: 5,Budgets copied: 5,PASS
+T58,Copy is idempotent,Budgets copied: 0,Budgets copied: 0,PASS
+T59,Existing cap preserved,100.00,100.00,PASS
+T60,One deleted item,1,1,PASS
+T61,Foreign restore,rejected,rejected,PASS
+T62,Restored amount,3961.50,3961.50,PASS
+T63,Second restore,rejected,rejected,PASS
+T64,Malformed data at startup,rejected,rejected,PASS

@@ -114,6 +114,30 @@ void cases(const fs::path& root) {
         expect("Seeded December income", "8760.00", decimal(a.report("2026-12").income));
         expect("Seeded December spending", "3961.50", decimal(a.report("2026-12").expense));
     }
+    {
+        Store db(root);
+        Ledger a(db), b(db);
+        a.login("demo", "demo2026", "2026-12-12");
+        b.login("alice", pass, "2024-02-01");
+        expect("January rollover", "2026-12", previousMonth("2027-01"));
+        expect("Lower bound", "1", num(a.history("1900-01").size()));
+        expect("History months", "6", num(a.history("2026-12").size()));
+        expect("History and report agree", "3961.50", decimal(a.history("2026-12").back().expense));
+        expect("Combined case-insensitive keyword", "1",
+               num(a.query({"2026-12-01","","Food","expense","date-desc","CAFE"}).size()));
+        a.budget("2027-01", "Food", 10000);
+        expect("Copy only missing categories", "Budgets copied: 5", a.copyBudgets("2027-01").message);
+        expect("Copy is idempotent", "Budgets copied: 0", a.copyBudgets("2027-01").message);
+        for (const auto& g : a.report("2027-01").groups)
+            if (g.category == "Food") expect("Existing cap preserved", "100.00", decimal(g.cap));
+        auto first = a.query().front();
+        a.erase(first.id);
+        expect("One deleted item", "1", num(a.trash().size()));
+        rejected("Foreign restore", [&]{ b.restore(first.id); });
+        a.restore(first.id);
+        expect("Restored amount", "3961.50", decimal(a.report("2026-12").expense));
+        rejected("Second restore", [&]{ a.restore(first.id); });
+    }
     std::ofstream(root / "transactions.csv", std::ios::app) << "bad,line\n";
     rejected("Malformed data at startup", [&]{ Store invalid(root); });
 }
