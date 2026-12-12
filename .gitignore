@@ -1,0 +1,15 @@
+/data/
+/exports/
+/build/
+/out/
+/test-scratch/
+*.o
+*.exe
+*.obj
+*.dll
+*.tmp
+.env*
+.vscode/
+.idea/
+__pycache__/
+node_modules/
