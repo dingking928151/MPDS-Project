@@ -1,0 +1,55 @@
+1
+00:00:00,010 --> 00:00:07,390
+How much can we spend on dinner without crossing the food budget? Let's check the December sample in M P D S.
+
+2
+00:00:07,440 --> 00:00:16,530
+Income minus expenses leaves four thousand seven hundred and ninety-eight yuan and fifty cents. The savings rate is fifty-four point eight percent.
+
+3
+00:00:16,580 --> 00:00:25,880
+Switch from six months to individual days. The large spike is rent. Select Food in the spending chart to inspect just that category.
+
+4
+00:00:25,930 --> 00:00:35,040
+The three food purchases total seven hundred and thirty-eight yuan. Sort by amount and export exactly these three rows to a C S V file.
+
+5
+00:00:35,090 --> 00:00:44,100
+The monthly food limit is nine hundred. We have already spent eighty-two percent. That leaves one hundred and sixty-two yuan for dinner.
+
+6
+00:00:44,150 --> 00:00:53,960
+Enter a dinner expense. At two hundred yuan the preview shows an overrun. Change it to one hundred and sixty-two and the remaining budget becomes zero.
+
+7
+00:00:54,010 --> 00:01:03,190
+Save the entry. The category now shows a hundred percent. The warning is visible even after the confirmation message disappears.
+
+8
+00:01:03,240 --> 00:01:12,920
+The final receipt was only one hundred and fifty. Edit the same transaction. Twelve yuan is now available, and the warning returns to amber.
+
+9
+00:01:12,970 --> 00:01:21,690
+Delete the dinner with confirmation. The total falls. Restore it from Recently Deleted and the account includes the expense again.
+
+10
+00:01:21,740 --> 00:01:30,090
+Move to January and copy last month's budgets. The copy fills missing categories and preserves any limits already set.
+
+11
+00:01:30,140 --> 00:01:38,330
+Salary and rent post once per month on sign-in. We can pause a rule, or resume it without changing earlier entries.
+
+12
+00:01:38,380 --> 00:01:48,650
+Back in December, the revised balance is four thousand six hundred and forty-eight yuan and fifty cents. Compare the five largest expenses with the text report below.
+
+13
+00:01:48,700 --> 00:01:56,900
+Sign in again. Dinner is still there. Rent and salary have not been duplicated, and the balance is unchanged.
+
+14
+00:01:56,950 --> 00:02:05,890
+Switch languages without changing the numbers. The graphical interface and console share the same C plus plus ledger and four local files.

@@ -4,6 +4,15 @@ A local personal finance and monthly budget tracker. This is an AI-generated
 engineering demonstration with synthetic records. It is not student work.
 Never enter sensitive information or reuse a real password in this demo.
 
+[Windows download](https://github.com/dingking928151/MPDS-Project/releases/tag/v1.0.0) · [中文验收指南](快速开始.md) · [16-page report](docs/MPDS-Report.pdf) · [2:06 walkthrough](docs/MPDS-Demo.mp4) · [Verification](docs/Verification.md)
+
+![Personal finance overview for December 2026](docs/screens/overview.png)
+
+The Windows release is ready to run. Extract the entire ZIP and double-click
+**Launch.cmd**. Use **Try demo** to explore six months of synthetic records.
+Use **Console.cmd** for the numbered text menu after stopping the browser
+service with Ctrl+C. To compile from source, follow the instructions below.
+
 ## Build and run
 
 From the repository root in a Windows PowerShell terminal with MSYS2
@@ -82,12 +91,24 @@ run `node tests/ui.cjs` (42 browser checks) and `node tests/cross.cjs`
 (9 checks across the browser and console). The recorded outputs live in
 [tests](tests/). These are automated checks with synthetic data.
 
-## Release goals
+## Versions and reflection
 
-- **0.1** — A complete C++17 console workflow and reproducible boundary tests.
-- **0.2** — Local graphical workspace sharing the same C++ engine and data.
-- **1.0** — Improve navigation, decision support, error recovery and mobile layout
-  based on testing. Include a reproducible technical evaluation.
+| Version | Delivered |
+| --- | --- |
+| [0.1.0](https://github.com/dingking928151/MPDS-Project/tree/v0.1.0) | Console ledger, storage, reports and 52 checks |
+| [0.2.0](https://github.com/dingking928151/MPDS-Project/tree/v0.2.0) | Local graphical workspace and browser checks |
+| [0.3.0](https://github.com/dingking928151/MPDS-Project/tree/v0.3.0) | Search, recovery, previews, trend chart and budget reuse |
+| [0.4.0](https://github.com/dingking928151/MPDS-Project/tree/v0.4.0) | English and Chinese UI, 115 named checks |
+| [1.0.0](https://github.com/dingking928151/MPDS-Project/tree/v1.0.0) | Verified packages, report, screenshots and recorded demo |
+
+A hidden HTML input called id initially masked the editor form ID and stopped
+edits from saving. The handler now reads the attribute directly. Browser
+check W11 reproduces the original threshold transition. Next time, add the
+cross-interface workflow earlier and benchmark full-table saves before
+deciding whether the simplicity of CSV still justifies the rewrite cost.
+
+See the [AI-use declaration](docs/AI-USE.md), [blank group form](docs/TEAM.md),
+[walkthrough transcript](docs/transcript.md) and [English subtitles](docs/MPDS-Demo.en.srt).
 
 The application targets Windows 10/11 with MinGW-w64. Windows system APIs
 provide password derivation, exclusive access to files and local networking.
