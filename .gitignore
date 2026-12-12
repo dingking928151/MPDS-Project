@@ -7,9 +7,7 @@
 *.s
 *.ii
 *.exe
-*.o
-*.s
-*.iibj
+*.obj
 *.dll
 *.tmp
 .env*
