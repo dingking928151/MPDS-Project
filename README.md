@@ -71,7 +71,16 @@ root. Each run uses new synthetic data under test-scratch/.
   exports. Open Transactions → Recently deleted to restore a record.
   Console options 10 and 11 restore rows and copy budgets.
 
-The C++ suite now covers 64 cases. The browser suite includes 37 checks.
+## Bilingual workspace (0.4)
+
+Use the language switch on the sign-in screen or sidebar for English or
+Simplified Chinese. Stored categories, notes, console output and some
+low-level errors remain in their original language. See [中文使用与验收](快速开始.md).
+
+Reproduce the 64 C++ checks with `mingw32-make test`. For the other 51,
+run `node tests/ui.cjs` (42 browser checks) and `node tests/cross.cjs`
+(9 checks across the browser and console). The recorded outputs live in
+[tests](tests/). These are automated checks with synthetic data.
 
 ## Release goals
 
