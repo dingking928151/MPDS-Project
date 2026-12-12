@@ -37,6 +37,25 @@ including later dates. Short months use the last valid day. Pausing affects
 future postings. Deleting a generated entry retains a hidden marker to avoid
 reposting. The app never backfills missed months.
 
+## Graphical workspace (0.2)
+
+Double-click **Launch.cmd** after building, or run `.\mpds.exe --ui`.
+**Console.cmd** starts the text menu. Close the active process before switching
+interfaces. Press Ctrl+C in the local server window to stop it. The browser tab
+alone does not own the server. The app only listens on an ephemeral IPv4
+loopback port. UI sessions expire after 30 minutes without API calls.
+
+- Try demo opens December 2026. The sample account saves edits locally.
+- Click a category or the income / expense cards to filter the transaction list.
+- Choose a row to edit or delete. A separate confirmation protects deletes.
+- Pick **Reports → Print / PDF** for the monthly summary.
+- Use **Recurring → New rule** and sign in again to post the current month.
+
+The optional browser regression suite uses Node.js, Playwright and Edge
+as external test tools. They are not linked into or required to run MPDS.
+With Playwright available to Node, run `node tests/ui.cjs` from the project
+root. Each run uses new synthetic data under test-scratch/.
+
 ## Release goals
 
 - **0.1** — A complete C++17 console workflow and reproducible boundary tests.
