@@ -1,0 +1,53 @@
+Case,Scenario,Expected,Actual,Result
+T1,0.10 plus 0.20,0.30,0.30,PASS
+T2,Largest permitted amount,99999999.99,99999999.99,PASS
+T3,Amount 0,rejected,rejected,PASS
+T4,Amount -1,rejected,rejected,PASS
+T5,Amount 1.999,rejected,rejected,PASS
+T6,Amount 1e3,rejected,rejected,PASS
+T7,Amount 100000000,rejected,rejected,PASS
+T8,Amount nan,rejected,rejected,PASS
+T9,Amount 2.,rejected,rejected,PASS
+T10,Leap century 2000,29,29,PASS
+T11,1900-02-29,rejected,rejected,PASS
+T12,2026-04-31,rejected,rejected,PASS
+T13,Non-padded day,rejected,rejected,PASS
+T14,CSV quote left open,rejected,rejected,PASS
+T15,Concurrent file access,rejected,rejected,PASS
+T16,Anonymous query,rejected,rejected,PASS
+T17,Short password,rejected,rejected,PASS
+T18,Duplicate user,rejected,rejected,PASS
+T19,Wrong password,rejected,rejected,PASS
+T20,No plaintext password,yes,yes,PASS
+T21,Distinct salts,yes,yes,PASS
+T22,March independent budget,300.00,300.00,PASS
+T23,At 79.99 percent,0,0,PASS
+T24,At 80 percent,Food >= 80% (80.00 / 100.00),Food >= 80% (80.00 / 100.00),PASS
+T25,At 100 percent,Food >= 100% (100.00 / 100.00),Food >= 100% (100.00 / 100.00),PASS
+T26,No income,N/A,N/A,PASS
+T27,Second account sees no rows,0,0,PASS
+T28,Foreign ID update,rejected,rejected,PASS
+T29,Foreign ID delete,rejected,rejected,PASS
+T30,Reversed interval,rejected,rejected,PASS
+T31,February savings,60.0%,60.0%,PASS
+T32,Inclusive range + category + type,2,2,PASS
+T33,Smallest first,20.00,20.00,PASS
+T34,Export quotes and formula guard,yes,yes,PASS
+T35,Export excludes non-matches,yes,yes,PASS
+T36,February day 31 clamp,2024-02-29,2024-02-29,PASS
+T37,"Second login, same month",1,1,PASS
+T38,Deleted occurrence stays deleted,0,0,PASS
+T39,March login posts once,2024-03-31,2024-03-31,PASS
+T40,Paused rule posts nothing,1,1,PASS
+T41,Top five of six,5,5,PASS
+T42,Fifth largest,2.00,2.00,PASS
+T43,ASCII bars,yes,yes,PASS
+T44,Blocked temporary file,rejected,rejected,PASS
+T45,Failed write leaves disk intact,yes,yes,PASS
+T46,Failed write leaves memory intact,100.00,100.00,PASS
+T47,Remove budget keeps spending,62.00,62.00,PASS
+T48,Reload with escaped quotes,"Cafe, ""A""","Cafe, ""A""",PASS
+T49,Reopen February total,100.00,100.00,PASS
+T50,Seeded December income,8760.00,8760.00,PASS
+T51,Seeded December spending,3961.50,3961.50,PASS
+T52,Malformed data at startup,rejected,rejected,PASS

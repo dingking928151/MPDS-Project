@@ -4,6 +4,39 @@ A local personal finance and monthly budget tracker. This is an AI-generated
 engineering demonstration with synthetic records. It is not student work.
 Never enter sensitive information or reuse a real password in this demo.
 
+## Build and run
+
+From the repository root in a Windows PowerShell terminal with MSYS2
+UCRT64 g++ and mingw32-make on PATH, run:
+
+```powershell
+mingw32-make -j4
+.\mpds.exe
+mingw32-make test
+```
+
+The Makefile compiles each source with
+`g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -pipe -Iinclude -c`
+and links against Windows CNG. Separate relative object names avoid a
+MinGW temporary path issue observed with a Chinese Windows username.
+
+Use the public, fictitious account **demo / demo2026**. Choose 6 and enter
+**2026-12**. Expect CNY 8,760.00 income, 3,961.50 spending, 4,798.50 net
+and 54.8% saved. Menu 4 exports the exact filtered, sorted list to exports/.
+To reproduce the test table, run `.\tests.exe > tests/results.csv` in PowerShell 7.
+
+On first run, the four samples are copied to data/. Local changes and exports
+are ignored by Git. Keep backups with the app closed. The files contain
+readable transactions. Accounts restrict access through this app only.
+Passwords use PBKDF2-HMAC-SHA256, 600,000 rounds, with a random 16-byte
+salt encoded as 32 ASCII hex characters. Do not store real financial data.
+
+Dates are inclusive, categories and usernames are case-sensitive and values
+are in CNY. Recurring rules post on login for the whole current month,
+including later dates. Short months use the last valid day. Pausing affects
+future postings. Deleting a generated entry retains a hidden marker to avoid
+reposting. The app never backfills missed months.
+
 ## Release goals
 
 - **0.1** — A complete C++17 console workflow and reproducible boundary tests.
