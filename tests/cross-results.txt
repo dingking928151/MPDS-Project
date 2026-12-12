@@ -1,0 +1,10 @@
+X1 PASS  Second process refuses a locked ledger
+X2 PASS  Largest amount is saved
+X3 PASS  Long notes and maximum amounts fit all 35 page sizes
+Browser checks passed.
+X4 PASS  Console reopens browser CSV files
+X5 PASS  Console monthly total agrees
+X6 PASS  Unicode fields survive UI to console
+X7 PASS  Console export includes one matching row
+X8 PASS  Console mutation saved
+X9 PASS  Invalid input and EOF recover
